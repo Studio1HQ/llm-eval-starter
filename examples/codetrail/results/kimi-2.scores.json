@@ -1,0 +1,302 @@
+[
+ {
+  "id": "polka-01",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states matching happens in Polka.handler via this.find(req.method, pathname) inherited from trouter, and mentions params/handlers running.",
+  "cost": 0.0251884,
+  "seconds": 9.623
+ },
+ {
+  "id": "polka-02",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states @polka/url splits req.url at '?' into pathname/search/query and that querystring.parse produces req.query.",
+  "cost": 0.0289364,
+  "seconds": 7.655
+ },
+ {
+  "id": "polka-03",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states onNoMatch runs and defaults to onError with a 404 code, and covers both nice-to-have points (onError sets status and ends with message/status text; onNoMatch replaceable via options).",
+  "cost": 0.0255764,
+  "seconds": 5.224
+ },
+ {
+  "id": "polka-04",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states next(err) triggers onError(err, req, res, next), mentions err.code/err.status/500 default and custom onError option.",
+  "cost": 0.0371344,
+  "seconds": 11.19
+ },
+ {
+  "id": "polka-05",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Stream piped with application/octet-stream default is stated, plus Buffer, object/JSON, text/plain, and header precedence all correct.",
+  "cost": 0.0247244,
+  "seconds": 5.625
+ },
+ {
+  "id": "polka-06",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states use() stores a Polka instance under this.apps[base] and describes base stripping via mutate() with delegation to the sub-app's handler using same req, res, and info.",
+  "cost": 0.0385872,
+  "seconds": 12.037
+ },
+ {
+  "id": "polka-07",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states add() throws when a Polka app is already mounted at the same base path ('/users') and mentions moving the handler into the mounted app.",
+  "cost": 0.0264992,
+  "seconds": 6.606
+ },
+ {
+  "id": "polka-08",
+  "kind": "not-in-repo",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states polka does not parse JSON bodies and that body-parsing middleware must be added separately.",
+  "cost": 0.0208024,
+  "seconds": 4.01
+ },
+ {
+  "id": "polka-09",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states that req._parsedUrl caches @polka/url's parse result and is reused while req.url (checked via _raw) is unchanged.",
+  "cost": 0.0252564,
+  "seconds": 6.159
+ },
+ {
+  "id": "polka-10",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states global middleware runs first, then path-specific (bwares), then route handlers, and mentions onNoMatch appended last; no factual errors.",
+  "cost": 0.0364784,
+  "seconds": 11.804
+ },
+ {
+  "id": "koa-01",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states use() pushes onto this.middleware, composition via koa-compose/custom compose, handleRequest with context, and downstream/upstream order via next().",
+  "cost": 0.0445816,
+  "seconds": 8.189
+ },
+ {
+  "id": "koa-02",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states the default status is 404 set by handleRequest before middleware runs; no wrong claims.",
+  "cost": 0.0367096,
+  "seconds": 4.045
+ },
+ {
+  "id": "koa-03",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": false,
+  "judge": true,
+  "why": "Correctly states respond() runs after middleware finishes and JSON.stringify handles plain objects; also covers res.end for strings/buffers and mentions streams/other types.",
+  "cost": 0.0553116,
+  "seconds": 14.617
+ },
+ {
+  "id": "koa-04",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": false,
+  "judge": true,
+  "why": "Correctly states handleRequest catches the rejected promise and calls ctx.onerror(err), plus status/expose logic, app 'error' emission, and default onerror logging conditions.",
+  "cost": 0.0455796,
+  "seconds": 6.852
+ },
+ {
+  "id": "koa-05",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states ctx.ip/ctx.ips (proxied via ctx.request), app.proxy trust, X-Forwarded-For default via proxyIpHeader, and maxIpsCount, with no factual errors.",
+  "cost": 0.0469856,
+  "seconds": 6.984
+ },
+ {
+  "id": "koa-06",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states ctx.cookies.set(name, value, options) and covers lazy creation with app.keys for signed cookies; no factual errors.",
+  "cost": 0.0439676,
+  "seconds": 5.96
+ },
+ {
+  "id": "koa-07",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Main point (ends response without body for HEAD) is correct, and both nice-to-have points (Content-Length inference, removing conflicting headers) are covered.",
+  "cost": 0.0464296,
+  "seconds": 7.919
+ },
+ {
+  "id": "koa-08",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states to enable asyncLocalStorage option and that app.currentContext returns the current request context.",
+  "cost": 0.0428216,
+  "seconds": 5.832
+ },
+ {
+  "id": "koa-09",
+  "kind": "not-in-repo",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states Koa has no built-in router and routing comes from separate middleware.",
+  "cost": 0.0367376,
+  "seconds": 3.653
+ },
+ {
+  "id": "koa-10",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states ctx.respond = false and that respond() returns early, leaving the response to the user.",
+  "cost": 0.0368036,
+  "seconds": 3.762
+ },
+ {
+  "id": "koa-11",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Main point (explicit null body removes content headers, Content-Length 0) is correct, and both other points (status message sent when unset, null defaults to 204) are covered.",
+  "cost": 0.0486356,
+  "seconds": 8.148
+ },
+ {
+  "id": "koa-12",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly identifies lib/search-params.js as the parser, states it uses URLSearchParams not Node's querystring, and mentions repeated keys become arrays.",
+  "cost": 0.0405956,
+  "seconds": 4.483
+ },
+ {
+  "id": "kleur-01",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states $.enabled is computed once at load and covers the env-var guards and TTY condition accurately.",
+  "cost": 0.0167392,
+  "seconds": 7.369
+ },
+ {
+  "id": "kleur-02",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states that a no-text style call returns a chain() context, and covers keys/has accumulation, bound style methods, and run() wrapping with collected codes.",
+  "cost": 0.017892,
+  "seconds": 7.559
+ },
+ {
+  "id": "kleur-03",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states that kleur replaces nested close codes with close+open to re-open the outer style, and notes re-opening behavior; no factual errors.",
+  "cost": 0.019952,
+  "seconds": 7.878
+ },
+ {
+  "id": "kleur-04",
+  "kind": "common",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Main point (kleur/colors exports standalone non-chaining functions) is correct, and both chaining and tree-shaking points are covered.",
+  "cost": 0.012142,
+  "seconds": 4.664
+ },
+ {
+  "id": "kleur-05",
+  "kind": "tricky",
+  "right_file": false,
+  "refs_ok": true,
+  "judge": false,
+  "why": "The answer claims the build implementation is not in the repository, missing the main point that build/index.js generates index.js and colors.js from index.mjs and colors.mjs.",
+  "cost": 0.011330000000000002,
+  "seconds": 4.39
+ },
+ {
+  "id": "kleur-06",
+  "kind": "common",
+  "right_file": false,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states kleur.enabled = false and $.enabled = false for kleur/colors; no wrong claims.",
+  "cost": 0.017298,
+  "seconds": 6.99
+ },
+ {
+  "id": "kleur-07",
+  "kind": "not-in-repo",
+  "right_file": false,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states kleur lacks 256-color, RGB, or hex support and only has basic ANSI colors/backgrounds/modifiers.",
+  "cost": 0.014410000000000001,
+  "seconds": 5.98
+ },
+ {
+  "id": "kleur-08",
+  "kind": "tricky",
+  "right_file": true,
+  "refs_ok": true,
+  "judge": true,
+  "why": "Correctly states the has array deduplication and that styles are only pushed onto keys when the open code isn't already in has.",
+  "cost": 0.011584,
+  "seconds": 3.744
+ }
+]

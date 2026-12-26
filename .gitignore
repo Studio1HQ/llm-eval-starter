@@ -1,0 +1,5 @@
+judge-cache.jsonl
+runs/
+*.db
+.env
+__pycache__/
